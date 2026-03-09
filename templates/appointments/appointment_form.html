@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row" style="padding: 4rem 0; max-width: 800px; margin: 0 auto;">
+
+        <!-- Doctor Info Column -->
+        <div style="flex: 1; padding-right: 2rem; border-right: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 1.5rem; color: var(--secondary-color);">Book Appointment</h2>
+            <div class="card" style="box-shadow: none; border: 1px solid var(--border-color);">
+                <div class="card-body">
+                    <p
+                        style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: var(--text-light); margin-bottom: 0.5rem;">
+                        With</p>
+                    <h3 style="margin-bottom: 0.5rem;">{{ doctor.name }}</h3>
+                    <p style="color: var(--primary-color); font-weight: 500;">{{ doctor.department.name }}</p>
+
+                    <div style="margin-top: 1.5rem; font-size: 0.9rem;">
+                        <p style="margin-bottom: 0.5rem;"><strong>Availability:</strong></p>
+                        <p>Mon - Fri: {{ doctor.start_time }} - {{ doctor.end_time }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form Column -->
+        <div style="flex: 1.5; padding-left: 2rem;">
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                    {% if field.name == 'appointment_type' %}
+                    <select name="{{ field.name }}" id="{{ field.id_for_label }}" class="form-control">
+                        <option value="">Select Type</option>
+                        <option value="online">Online Consultation</option>
+                        <option value="physical">In-Person Visit</option>
+                    </select>
+                    {% else %}
+                    <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}"
+                        id="{{ field.id_for_label }}" class="form-control" {% if field.value %}value="{{ field.value }}"
+                        {% endif %} {% if field.field.required %}required{% endif %}>
+                    {% endif %}
+
+                    {% if field.help_text %}
+                    <small style="color: var(--text-light);">{{ field.help_text }}</small>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Confirm
+                    Booking</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

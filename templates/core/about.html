@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <section class="page-header text-center" style="padding: 4rem 0;">
+        <h1 class="section-title">About Us</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Dedicated to providing the best medical
+            care to our community.</p>
+    </section>
+
+    <div class="row" style="display: flex; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+        <div style="flex: 1;">
+            <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80"
+                alt="Hospital building" style="width: 100%; border-radius: 16px; box-shadow: var(--shadow-lg);">
+        </div>
+        <div style="flex: 1;">
+            <h2 style="margin-bottom: 1rem; color: var(--secondary-color);">Our Mission</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-light);">At MediCare, we believe that healthcare should
+                be accessible, affordable, and of the highest quality. Our team of dedicated professionals works round
+                the clock to ensure your well-being.</p>
+            <h2 style="margin-bottom: 1rem; color: var(--secondary-color);">Our Vision</h2>
+            <p style="color: var(--text-light);">To be the leading healthcare provider known for clinical excellence and
+                patient care.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

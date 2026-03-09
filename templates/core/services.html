@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <section class="page-header text-center" style="padding: 4rem 0;">
+        <h1 class="section-title">Our Services</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Comprehensive medical solutions for you
+            and your family.</p>
+    </section>
+
+    <div class="services-grid"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">General Medicine</h3>
+                <p class="card-text">Primary healthcare services for patients of all ages.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Pediatrics</h3>
+                <p class="card-text">Specialized care for infants, children, and adolescents.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Cardiology</h3>
+                <p class="card-text">Advanced heart care including diagnostics and surgery.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Neurology</h3>
+                <p class="card-text">Diagnosis and treatment of nervous system disorders.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Dental Care</h3>
+                <p class="card-text">Comprehensive dental services for a healthy smile.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Emergency Care</h3>
+                <p class="card-text">24/7 emergency services for critical conditions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <section class="page-header text-center" style="padding: 4rem 0;">
+        <h1 class="section-title">Select Department</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Choose a medical department to proceed
+            with your booking.</p>
+    </section>
+
+    {% if departments %}
+    <div class="grid"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+        {% for dept in departments %}
+        <div class="card">
+            {% if dept.image %}
+            <img src="{{ dept.image.url }}" alt="{{ dept.name }}" class="card-img">
+            {% else %}
+            <div
+                style="height: 200px; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8;">
+                No Image
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h3 class="card-title">{{ dept.name }}</h3>
+                <p class="card-text">{{ dept.description|truncatewords:20 }}</p>
+                <a href="{% url 'appointments:doctor_list' dept.id %}" class="btn btn-outline"
+                    style="width: 100%; text-align: center;">View Doctors</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center" style="padding: 3rem; background: var(--surface-color); border-radius: 16px;">
+        <p>No departments found. Please contact administration.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

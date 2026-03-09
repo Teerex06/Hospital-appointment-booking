@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Booking{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="{% url 'core:home' %}" class="logo">Medi<span>Care</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="{% url 'core:home' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'core:about' %}" class="nav-link">About</a></li>
+                    <li><a href="{% url 'core:services' %}" class="nav-link">Services</a></li>
+                    <li><a href="{% url 'core:blog' %}" class="nav-link">Blog</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                {% if user.is_authenticated %}
+                    <span class="user-greeting">Hi, {{ user.username }}</span>
+                    <a href="{% url 'appointments:department_list' %}" class="btn btn-primary">Book Now</a>
+                    <a href="{% url 'accounts:logout' %}" class="btn btn-outline">Logout</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MediCare</h3>
+                    <p>Providing advanced medical care with a personal touch. Your health is our priority.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'core:about' %}">About Us</a></li>
+                        <li><a href="{% url 'core:services' %}">Services</a></li>
+                        <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p>123 Medical Drive, Health City</p>
+                    <p>support@medicare.com</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} MediCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

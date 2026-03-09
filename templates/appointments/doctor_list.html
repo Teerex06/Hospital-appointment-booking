@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <section class="page-header text-center" style="padding: 4rem 0;">
+        <h1 class="section-title">{{ department.name }} Doctors</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Select a specialist for your appointment.
+        </p>
+    </section>
+
+    {% if doctors %}
+    <div class="grid"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+        {% for doctor in doctors %}
+        <div class="card">
+            {% if doctor.image %}
+            <img src="{{ doctor.image.url }}" alt="{{ doctor.name }}" class="card-img">
+            {% else %}
+            <div
+                style="height: 200px; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 3rem;">
+                👨‍⚕️
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h3 class="card-title">{{ doctor.name }}</h3>
+                <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 0.5rem;">{{ department.name }}
+                </p>
+                <p class="card-text" style="font-size: 0.9rem;">{{ doctor.biography|truncatewords:15 }}</p>
+
+                <div style="margin-bottom: 1rem;">
+                    <span
+                        style="font-size: 0.85rem; background: #ecfdf5; color: #059669; padding: 0.2rem 0.6rem; border-radius: 4px;">
+                        {% if doctor.is_online_available %}Online Available{% endif %}
+                    </span>
+                    <span
+                        style="font-size: 0.85rem; background: #eff6ff; color: #1d4ed8; padding: 0.2rem 0.6rem; border-radius: 4px;">
+                        {% if doctor.is_physical_available %}In-Person Available{% endif %}
+                    </span>
+                </div>
+
+                <a href="{% url 'appointments:appointment_create' doctor.id %}" class="btn btn-primary"
+                    style="width: 100%; text-align: center;">Book Appointment</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center" style="padding: 3rem; background: var(--surface-color); border-radius: 16px;">
+        <p>No doctors available in this department at the moment.</p>
+        <a href="{% url 'appointments:department_list' %}" class="btn btn-outline" style="margin-top: 1rem;">Back to
+            Departments</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

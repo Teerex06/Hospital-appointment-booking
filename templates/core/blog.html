@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <section class="page-header text-center" style="padding: 4rem 0;">
+        <h1 class="section-title">Health Blog</h1>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">Latest news and health tips from our
+            experts.</p>
+    </section>
+
+    <div class="blog-grid"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80"
+                alt="Blog 1" class="card-img">
+            <div class="card-body">
+                <span
+                    style="font-size: 0.8rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase;">Health
+                    Tips</span>
+                <h3 class="card-title" style="margin-top: 0.5rem;">5 Ways to Boost Your Immunity</h3>
+                <p class="card-text">Discover natural ways to strengthen your immune system this season.</p>
+                <a href="#" style="color: var(--primary-color); font-weight: 600;">Read More &rarr;</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80"
+                alt="Blog 2" class="card-img">
+            <div class="card-body">
+                <span
+                    style="font-size: 0.8rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase;">Medical
+                    News</span>
+                <h3 class="card-title" style="margin-top: 0.5rem;">New Advances in Cardiology</h3>
+                <p class="card-text">Learn about the latest technologies we're using for heart health.</p>
+                <a href="#" style="color: var(--primary-color); font-weight: 600;">Read More &rarr;</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1544367563-12123d8965cd?auto=format&fit=crop&q=80" alt="Blog 3"
+                class="card-img">
+            <div class="card-body">
+                <span
+                    style="font-size: 0.8rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase;">Wellness</span>
+                <h3 class="card-title" style="margin-top: 0.5rem;">Mental Health Awareness</h3>
+                <p class="card-text">Why taking care of your mind is just as important as your body.</p>
+                <a href="#" style="color: var(--primary-color); font-weight: 600;">Read More &rarr;</a>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

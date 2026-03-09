@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero"
+    style="background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80'); background-size: cover; background-position: center; height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+    <div class="container">
+        <h1 class="hero-title" style="font-size: 3.5rem; font-weight: 700; margin-bottom: 1.5rem;">Your Health, Our
+            Priority</h1>
+        <p class="hero-subtitle"
+            style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Experience world-class medical care with our expert doctors and state-of-the-art facilities. Book your
+            appointment today.
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'appointments:department_list' %}" class="btn btn-primary"
+                style="padding: 1rem 2.5rem; font-size: 1.1rem;">Book Appointment</a>
+            <a href="{% url 'core:services' %}" class="btn btn-outline"
+                style="border-color: white; color: white; margin-left: 1rem; padding: 1rem 2.5rem; font-size: 1.1rem;">Our
+                Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" style="padding: 5rem 0;">
+    <div class="container">
+        <h2 class="section-title">Why Choose MediCare?</h2>
+        <div class="features-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <!-- Feature 1 -->
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div class="icon" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">👨‍⚕️</div>
+                <h3 class="card-title">Expert Doctors</h3>
+                <p class="card-text">Specialists from top medical institutions ready to care for you.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div class="icon" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">🏥</div>
+                <h3 class="card-title">Modern Facilities</h3>
+                <p class="card-text">Advanced diagnostic and treatment equipment for precise care.</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div class="icon" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">📅</div>
+                <h3 class="card-title">Easy Booking</h3>
+                <p class="card-text">Book your appointment online easily, choose physical or virtual consults.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta" style="background-color: var(--primary-color); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to get started?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Join thousands of satisfied patients who trust
+            us with their health.</p>
+        <a href="{% url 'accounts:register' %}" class="btn"
+            style="background-color: white; color: var(--primary-color); padding: 1rem 3rem;">Create Account</a>
+    </div>
+</section>
+{% endblock %}
